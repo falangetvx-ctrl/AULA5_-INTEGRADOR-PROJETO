@@ -1,0 +1,1566 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Projeto Integrado (EJA) — Redação Funcional • Aula 5 (Premium)</title>
+
+<!-- =========================================================
+     ✅ FALANGE PREMIUM — AULA 5 (EJA)
+     Tema: Tipos de Frase + Conectivos (porque / mas / então)
+     Recursos Premium:
+       - Entrada (Nome/Turma/Escola)
+       - Narrador (pt-BR)
+       - Modo Baixa Visão
+       - Conferir / OK por atividade
+       - Certificado liberado ao concluir tudo
+       - Layout A4 paisagem (297mm x 280mm) — padrão Falange
+========================================================= -->
+
+<style>
+/* =========================================================
+   [INÍCIO] 0) VARIÁVEIS / TEMA (PADRÃO FALANGE)
+========================================================= */
+:root{
+  --paper:#f3f4df; --ink:#111;
+  --violet:#8e44ad; --violet2:#b36cff;
+  --blue:#3aa0e6;   --blue2:#64d2ff;
+  --green:#2ecc71;  --green2:#7CFFB2;
+  --orange:#f39c12; --orange2:#ffd08a;
+  --red:#d94b3a;    --red2:#ff8d7b;
+
+  --shadow: rgba(0,0,0,.16);
+  --focus: rgba(58,160,230,.28);
+
+  /* Acessibilidade */
+  --fontBase: 12.8pt;
+  --fontBig:  16.2pt;
+
+  /* Produto */
+  --cardPad: 12px;
+  --radius:  16px;
+}
+/* =========================================================
+   [FIM] 0) VARIÁVEIS
+========================================================= */
+*{ box-sizing:border-box; }
+
+/* =========================================================
+   [INÍCIO] 1) BODY / CENTRALIZAÇÃO
+========================================================= */
+body{
+  margin:0;
+  background:#e5e7eb;
+  font-family: Arial, Helvetica, sans-serif;
+  padding:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  overflow-x:auto;
+  overflow-y:auto;
+  font-size: var(--fontBase);
+  color: var(--ink);
+}
+/* =========================================================
+   [FIM] 1) BODY
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 2) MODO BAIXA VISÃO
+========================================================= */
+body.lowVision{ font-size: var(--fontBig); }
+body.lowVision .centerTitle{ font-size: 13.2pt; }
+body.lowVision .bannerTitle{ font-size: 18pt; }
+body.lowVision .bannerSub{ font-size: 13pt; }
+body.lowVision .cardTitle{ font-size: 13.8pt; }
+body.lowVision .hint{ font-size: 13pt; }
+body.lowVision .small{ font-size: 12.8pt; }
+body.lowVision textarea, body.lowVision input, body.lowVision select{ font-size: 14.8pt; padding: 12px 12px; }
+body.lowVision .ctrlBtn{ font-size: 12.8pt; padding: 10px 12px; }
+/* =========================================================
+   [FIM] 2) BAIXA VISÃO
+========================================================= */
+
+.wrap{ display:none; flex-direction:column; gap:14px; padding-bottom:18px; }
+
+/* =========================================================
+   [INÍCIO] 3) PÁGINA A4 (paisagem)
+========================================================= */
+.page{
+  width:297mm;
+  height:380mm;
+  background: var(--paper);
+  position:relative;
+  overflow:hidden;
+  box-shadow: 0 10px 30px var(--shadow);
+  border-radius: 10px;
+}
+.content{
+  position:absolute;
+  left:18mm; right:18mm;
+  top:16mm; bottom:18mm;
+}
+.content::before{
+  content:"";
+  position:absolute; inset:-20px;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(142,68,173,.12), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(58,160,230,.12), transparent 45%),
+    radial-gradient(circle at 20% 85%, rgba(46,204,113,.10), transparent 42%),
+    radial-gradient(circle at 85% 80%, rgba(243,156,18,.10), transparent 50%);
+  pointer-events:none; z-index:0;
+}
+.content > *{ position:relative; z-index:1; }
+/* =========================================================
+   [FIM] 3) PÁGINA
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 4) CABEÇALHO + BARRAS
+========================================================= */
+.header{
+  display:grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items:center;
+  gap:10px;
+}
+.centerTitle{
+  font-weight:900;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+  font-size:11pt;
+  text-align:center;
+  color: var(--violet);
+}
+.bncc{
+  font-weight:900;
+  font-size:10pt;
+  text-align:right;
+  color:#1b1b1b;
+}
+.bars{
+  margin-top:6px;
+  display:grid;
+  grid-template-columns:1fr 10px 1fr;
+  gap:10px;
+}
+.bar{ height:6px; border-radius:999px; background: linear-gradient(90deg, var(--violet), var(--blue)); }
+.bar.alt{ background: linear-gradient(90deg, var(--orange), var(--green)); }
+/* =========================================================
+   [FIM] 4) CABEÇALHO
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 5) TOP BAR (Premium)
+========================================================= */
+.topBar{
+  width:min(297mm,96vw);
+  border-radius:var(--radius);
+  padding:10px;
+  background:#fff;
+  border:2px solid rgba(0,0,0,.12);
+  box-shadow:0 6px 18px rgba(0,0,0,.06);
+}
+.row{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+}
+.pill{
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+  padding:6px 10px;
+  border-radius:999px;
+  border:2px dashed rgba(0,0,0,.18);
+  background:#fafafa;
+  font-weight:900;
+  font-size:9.4pt;
+}
+.progressBar{
+  width:220px; height:12px;
+  border-radius:999px;
+  background:#eee;
+  border:1px solid rgba(0,0,0,.12);
+  overflow:hidden;
+}
+.progressFill{
+  height:100%;
+  width:0%;
+  background: linear-gradient(90deg, var(--green), var(--blue));
+}
+/* =========================================================
+   [FIM] 5) TOP BAR
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 6) BANNER
+========================================================= */
+.banner{
+  margin-top:10px;
+  border-radius:var(--radius);
+  padding:12px 14px;
+  border: 2px solid rgba(0,0,0,.12);
+  background: linear-gradient(90deg, rgba(58,160,230,.10), rgba(46,204,113,.10));
+}
+.bannerTitle{ font-weight:900; font-size:14pt; color:#2b0b3b; margin:0; }
+.bannerSub{ margin:6px 0 0 0; font-size:10.8pt; line-height:1.35; color:#111; }
+.badgeRow{ margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; }
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 10px;
+  border-radius:999px;
+  background:#fff;
+  border: 2px dashed rgba(0,0,0,.2);
+  font-weight:900;
+  font-size:9.6pt;
+}
+/* =========================================================
+   [FIM] 6) BANNER
+========================================================= */
+
+.cols{ margin-top:10px; display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+
+/* =========================================================
+   [INÍCIO] 7) CARDS
+========================================================= */
+.card{
+  background:#fff;
+  border-radius:var(--radius);
+  padding:var(--cardPad);
+  border: 2px solid rgba(0,0,0,.12);
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+  position:relative;
+  overflow:hidden;
+}
+.card::before{ content:""; position:absolute; inset:0; opacity:.10; pointer-events:none; }
+.card.blue::before{ background: linear-gradient(120deg, var(--blue), var(--blue2)); }
+.card.green::before{ background: linear-gradient(120deg, var(--green), var(--green2)); }
+.card.orange::before{ background: linear-gradient(120deg, var(--orange), var(--orange2)); }
+.card.violet::before{ background: linear-gradient(120deg, var(--violet), var(--violet2)); }
+.card.red::before{ background: linear-gradient(120deg, var(--red), var(--red2)); }
+
+.cardTitle{ margin:0 0 6px 0; text-align:center; font-weight:900; font-size:11.6pt; color:#2b0b3b; }
+.hint{ margin:0 0 8px 0; text-align:center; font-size:10.4pt; line-height:1.35; color:#111; }
+.small{ font-size:9.9pt; color:#111; line-height:1.35; }
+
+.quote{
+  font-weight:900;
+  text-align:left;
+  font-size:11pt;
+  padding:10px 12px;
+  border-radius:14px;
+  border:2px dashed rgba(0,0,0,.18);
+  background:#fafafa;
+  line-height:1.35;
+}
+/* =========================================================
+   [FIM] 7) CARDS
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 8) CAMPOS
+========================================================= */
+textarea, input[type="text"], select{
+  width:100%;
+  border:2px solid rgba(0,0,0,.35);
+  border-radius:12px;
+  padding:10px 12px;
+  font-size:11.3pt;
+  outline:none;
+  background:#fff;
+}
+textarea{ min-height:110px; resize:vertical; }
+textarea:focus, input:focus, select:focus{
+  box-shadow: 0 0 0 4px var(--focus);
+  border-color: rgba(58,160,230,.75);
+}
+/* =========================================================
+   [FIM] 8) CAMPOS
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 9) BOTÕES / FEEDBACK
+========================================================= */
+.controls{ margin-top:8px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+.ctrlBtn{
+  border:2px solid rgba(0,0,0,.65);
+  background:#fff;
+  border-radius:12px;
+  padding:8px 10px;
+  cursor:pointer;
+  font-weight:900;
+  font-size:9.9pt;
+}
+.ctrlBtn:hover{ transform: translateY(-1px); }
+.ctrlBtn:disabled{ opacity:.5; cursor:not-allowed; transform:none; }
+
+.warn{
+  display:none;
+  background:#fff3e0;
+  border:2px solid rgba(243,156,18,.6);
+  border-radius:12px;
+  padding:8px 10px;
+  font-size:9.8pt;
+  line-height:1.35;
+  margin-top:8px;
+}
+.okBadge{
+  display:none;
+  padding:4px 10px;
+  border-radius:999px;
+  font-weight:900;
+  font-size:9.8pt;
+  background:#eafff1;
+  border:2px solid rgba(46,204,113,.6);
+}
+/* =========================================================
+   [FIM] 9) FEEDBACK
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 10) OVERLAYS (Entrada + Certificado)
+========================================================= */
+.overlay{
+  position:fixed; inset:0;
+  background: rgba(0,0,0,.55);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+  z-index:9999;
+}
+.modal{
+  width:min(860px, 96vw);
+  background:#fff;
+  border-radius:18px;
+  padding:14px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.35);
+  border:2px solid rgba(0,0,0,.12);
+}
+.modal h2{ margin:0 0 8px 0; font-size:17pt; }
+.modal .sub{ margin:0 0 12px 0; font-size:11.2pt; line-height:1.35; color:#111; }
+.formGrid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+@media (max-width:900px){ .formGrid{ grid-template-columns:1fr; } }
+.modalActions{ margin-top:12px; display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; }
+.bigBtn{
+  border:2px solid rgba(0,0,0,.7);
+  background:#fff;
+  border-radius:12px;
+  padding:10px 12px;
+  cursor:pointer;
+  font-weight:900;
+}
+.bigBtn.primary{ background: linear-gradient(90deg, rgba(58,160,230,.14), rgba(46,204,113,.14)); border-color: rgba(58,160,230,.55); }
+.bigBtn:disabled{ opacity:.5; cursor:not-allowed; }
+
+#certOverlay{ display:none; }
+#certCard{ width:min(980px, 96vw); background:#fff; border-radius:18px; padding:14px; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+#certInner{
+  border:3px solid rgba(58,160,230,.55);
+  border-radius:16px;
+  padding:16px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(58,160,230,.18), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(46,204,113,.14), transparent 45%),
+    linear-gradient(180deg, #f6fffb, #ffffff);
+}
+#certTitle{ text-align:center; font-weight:900; font-size:22pt; color:#0b3b2b; letter-spacing:.4px; }
+#certSub{ margin-top:6px; text-align:center; font-weight:900; font-size:11.5pt; color:#111; }
+#certName{ margin-top:12px; text-align:center; font-size:12pt; }
+#certMeta{ margin-top:10px; text-align:center; font-size:10.6pt; color:#111; line-height:1.45; }
+#certStamp{ margin-top:14px; display:flex; justify-content:space-between; gap:10px; align-items:flex-end; flex-wrap:wrap; }
+.sig{ width:320px; border-top:2px solid rgba(0,0,0,.55); padding-top:6px; font-size:10pt; text-align:center; }
+#certBtns{ margin-top:14px; display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; }
+.certBtn{ border:2px solid rgba(0,0,0,.7); background:#fff; border-radius:12px; padding:10px 12px; cursor:pointer; font-weight:900; }
+
+/* =========================================================
+   [INÍCIO] 10.1) SOPA DE LETRAS
+========================================================= */
+#soupOverlay{ display:none; }
+
+.soupBlank{
+  display:inline-block;
+  min-width:150px;
+  padding:2px 8px;
+  border-bottom:3px solid rgba(0,0,0,.45);
+  border-radius:8px;
+  background: rgba(58,160,230,.06);
+  font-weight:900;
+  text-align:center;
+}
+.soupBlank.done{
+  background: rgba(46,204,113,.12);
+  border-bottom-color: rgba(46,204,113,.85);
+  color:#0b5d2a;
+}
+.soupWordList{
+  margin-top:6px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:center;
+}
+.soupChip{
+  padding:6px 10px;
+  border-radius:999px;
+  border:2px dashed rgba(0,0,0,.2);
+  background:#fff;
+  font-weight:900;
+  font-size:9pt;
+}
+.soupChip.done{
+  background:#eafff1;
+  border-color: rgba(46,204,113,.7);
+  color:#0b5d2a;
+}
+#soupModalCard{
+  width:min(1180px, 96vw);
+  max-height:92vh;
+  background:#fff;
+  border-radius:18px;
+  padding:14px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.35);
+  border:2px solid rgba(0,0,0,.12);
+  overflow:hidden;
+}
+#soupModalInner{
+  display:flex;
+  flex-direction:column;
+  max-height:calc(92vh - 28px);
+}
+.soupModalHead{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  flex-wrap:wrap;
+}
+#soupWrapModal{
+  margin-top:10px;
+  overflow:auto;
+  border:2px solid rgba(0,0,0,.12);
+  border-radius:14px;
+  padding:12px;
+  background:#fdfdfd;
+}
+.soupGrid{
+  display:grid;
+  grid-template-columns: repeat(18, 34px);
+  gap:5px;
+  justify-content:center;
+  min-width:max-content;
+}
+.soupCell{
+  width:34px;
+  height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:2px solid rgba(0,0,0,.14);
+  border-radius:8px;
+  background:#fff;
+  font-weight:900;
+  font-size:11pt;
+  cursor:pointer;
+  user-select:none;
+  transition:.12s;
+}
+.soupCell:hover{
+  transform:translateY(-1px);
+  border-color: rgba(58,160,230,.45);
+}
+.soupCell.selected{
+  background: rgba(58,160,230,.18);
+  border-color: rgba(58,160,230,.9);
+  box-shadow: 0 0 0 2px rgba(58,160,230,.15) inset;
+}
+.soupCell.locked{
+  background: rgba(46,204,113,.18);
+  border-color: rgba(46,204,113,.9);
+  color:#0b5d2a;
+}
+.soupCell.locked.selected{
+  background: linear-gradient(180deg, rgba(46,204,113,.18), rgba(58,160,230,.25));
+  border-color: rgba(58,160,230,.95);
+  color:#0b5d2a;
+}
+body.lowVision .soupCell{
+  width:38px;
+  height:38px;
+  font-size:12.2pt;
+}
+@media (max-width:700px){
+  .soupGrid{
+    grid-template-columns: repeat(18, 28px);
+    gap:4px;
+  }
+  .soupCell{
+    width:28px;
+    height:28px;
+    font-size:10pt;
+  }
+  #soupModalCard{
+    width:98vw;
+    max-height:95vh;
+    padding:10px;
+  }
+  #soupWrapModal{ padding:8px; }
+}
+/* =========================================================
+   [FIM] 10.1) SOPA DE LETRAS
+========================================================= */
+
+/* =========================================================
+   [FIM] 10) OVERLAYS
+========================================================= */
+</style>
+</head>
+
+<body>
+
+<!-- =========================================================
+     [INÍCIO] A) OVERLAY ENTRADA
+========================================================= -->
+<div class="overlay" id="startOverlay">
+  <div class="modal">
+    <h2>🧠 Aula 5 Premium (EJA) — Tipos de Frase + Conectivos</h2>
+    <p class="sub">
+      Hoje você vai treinar <b>3 tipos de frase</b>: <b>afirmativa</b>, <b>negativa</b> e <b>interrogativa</b>.<br>
+      Depois você vai usar conectivos: <b>porque</b> (explicação), <b>mas</b> (contraste), <b>então</b> (conclusão).
+    </p>
+
+    <div class="formGrid">
+      <div>
+        <div class="small"><b>Nome</b></div>
+        <input id="inName" type="text" placeholder="Ex.: José Silva" />
+      </div>
+      <div>
+        <div class="small"><b>Turma</b></div>
+        <input id="inClass" type="text" placeholder="Ex.: EJA 4ª Etapa" />
+      </div>
+      <div>
+        <div class="small"><b>Escola</b></div>
+        <input id="inSchool" type="text" placeholder="Ex.: Escola Estadual ___" />
+      </div>
+    </div>
+
+    <div class="modalActions">
+      <button class="bigBtn" onclick="demoFill()">Preencher exemplo</button>
+      <button class="bigBtn primary" id="btnEnter" onclick="enterLesson()" disabled>Entrar na aula</button>
+    </div>
+  </div>
+</div>
+<!-- =========================================================
+     [FIM] A) OVERLAY ENTRADA
+========================================================= -->
+
+
+<!-- =========================================================
+     [INÍCIO] B) WRAP
+========================================================= -->
+<div class="wrap" id="wrap">
+
+  <!-- ===================== TOP BAR ===================== -->
+  <div class="topBar">
+    <div class="row">
+      <div class="row" style="justify-content:flex-start;">
+        <span class="pill">👤 <span id="uiName">—</span></span>
+        <span class="pill">🏫 <span id="uiClass">—</span></span>
+        <span class="pill">📍 <span id="uiSchool">—</span></span>
+      </div>
+
+      <div class="row" style="justify-content:flex-end;">
+        <span class="pill">📈 Progresso: <b><span id="uiProg">0%</span></b></span>
+        <div class="progressBar"><div class="progressFill" id="progFill"></div></div>
+
+        <button class="ctrlBtn" onclick="speakPT(narrations.global)">🔊 Narrador</button>
+        <button class="ctrlBtn" onclick="toggleLowVision()">👁️ Baixa visão</button>
+        <button class="ctrlBtn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+        <button class="ctrlBtn" id="btnCert" onclick="openCert()" disabled>🏅 Certificado</button>
+      </div>
+    </div>
+    <div class="small" style="margin-top:6px; text-align:center;">
+      Faça as atividades e clique em <b>✅ Conferir</b> para liberar o <b>OK</b>.
+    </div>
+  </div>
+
+  <!-- ===================== PÁGINA 1 ===================== -->
+  <section class="page" aria-label="Página 1">
+    <div class="content">
+
+      <div class="header">
+        <div></div>
+        <div class="centerTitle">PROJETO INTEGRADO (EJA) • REDAÇÃO FUNCIONAL • AULA 5 • PÁGINA 1</div>
+        <div class="bncc">BNCC: CG1, CG8</div>
+      </div>
+      <div class="bars"><div class="bar"></div><div></div><div class="bar alt"></div></div>
+
+      <div class="banner">
+        <h3 class="bannerTitle">🧩 Tipos de frase</h3>
+        <p class="bannerSub">
+          <b>Afirmativa</b> (fala que algo é verdade): “Eu estudo.”<br>
+          <b>Negativa</b> (nega): “Eu <b>não</b> estudo hoje.”<br>
+          <b>Interrogativa</b> (pergunta): “Você estuda?”
+        </p>
+        <div class="badgeRow">
+          <span class="badge">✅ Afirmativa</span>
+          <span class="badge">⛔ Negativa</span>
+          <span class="badge">❓ Interrogativa</span>
+        </div>
+      </div>
+
+      <div class="cols">
+
+        <!-- A1 -->
+        <div class="card blue">
+          <h4 class="cardTitle">🟦 Atividade 1 — Identificar o tipo</h4>
+          <p class="hint">Leia as frases e escolha o tipo correto.</p>
+
+          <div class="quote">
+            1) “Eu não vou trabalhar hoje.”<br>
+            2) “Você chegou cedo?”<br>
+            3) “Eu gosto de café.”
+          </div>
+
+          <div class="small" style="margin-top:8px;"><b>Respostas (1–3):</b></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+            <select id="a1s1">
+              <option value="">(1)...</option>
+              <option value="A">Afirmativa</option>
+              <option value="N">Negativa</option>
+              <option value="I">Interrogativa</option>
+            </select>
+            <select id="a1s2">
+              <option value="">(2)...</option>
+              <option value="A">Afirmativa</option>
+              <option value="N">Negativa</option>
+              <option value="I">Interrogativa</option>
+            </select>
+            <select id="a1s3">
+              <option value="">(3)...</option>
+              <option value="A">Afirmativa</option>
+              <option value="N">Negativa</option>
+              <option value="I">Interrogativa</option>
+            </select>
+          </div>
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="speakPT(narrations.a1)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="checkA1()">✅ Conferir</button>
+            <span class="okBadge" id="a1ok">OK — classificou</span>
+          </div>
+          <div class="warn" id="a1msg">Para concluir: responda os 3 itens e confira.</div>
+        </div>
+
+        <!-- A2 -->
+        <div class="card green">
+          <h4 class="cardTitle">🟩 Atividade 2 — Transformar a frase</h4>
+          <p class="hint">Transforme a frase afirmativa em <b>negativa</b> e em <b>pergunta</b>.</p>
+
+          <div class="quote">Frase base: “Eu trabalho de manhã.”</div>
+
+          <div class="small" style="margin-top:8px;"><b>a) Negativa (use “não”):</b></div>
+          <input id="a2neg" type="text" placeholder="" />
+
+          <div class="small" style="margin-top:8px;"><b>b) Interrogativa (termine com ?):</b></div>
+          <input id="a2int" type="text" placeholder="" />
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="speakPT(narrations.a2)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="checkA2()">✅ Conferir</button>
+            <span class="okBadge" id="a2ok">OK — transformou</span>
+          </div>
+          <div class="warn" id="a2msg">Para concluir: a negativa precisa de <b>não</b> e ponto final. A pergunta precisa de <b>?</b>.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PÁGINA 2 ===================== -->
+  <section class="page" aria-label="Página 2">
+    <div class="content">
+
+      <div class="header">
+        <div></div>
+        <div class="centerTitle">PROJETO INTEGRADO (EJA) • REDAÇÃO FUNCIONAL • AULA 5 • PÁGINA 2</div>
+        <div class="bncc">BNCC: CG1, CG8</div>
+      </div>
+      <div class="bars"><div class="bar alt"></div><div></div><div class="bar"></div></div>
+
+      <div class="banner" style="background: linear-gradient(90deg, rgba(243,156,18,.12), rgba(142,68,173,.10));">
+        <h3 class="bannerTitle">🔗 Conectivos: porque / mas / então</h3>
+        <p class="bannerSub">
+          <b>porque</b> explica o motivo. <b>mas</b> mostra contraste. <b>então</b> indica conclusão.
+        </p>
+        <div class="badgeRow">
+          <span class="badge">👉 porque (motivo)</span>
+          <span class="badge">↔ mas (contraste)</span>
+          <span class="badge">➡️ então (conclusão)</span>
+        </div>
+      </div>
+
+      <div class="cols">
+
+        <!-- A3 -->
+        <div class="card orange">
+          <h4 class="cardTitle">🟧 Atividade 3 — Complete com conectivo</h4>
+          <p class="hint">Escolha o conectivo que dá sentido.</p>
+
+          <div class="quote">
+            1) Eu estudei, ______ passei na prova.<br>
+            2) Eu queria ir, ______ estava cansado.<br>
+            3) Eu faltei ______ estava doente.
+          </div>
+
+          <div class="small" style="margin-top:8px;"><b>Respostas (1–3):</b></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+            <select id="a3s1">
+              <option value="">(1)...</option>
+              <option value="entao">então</option>
+              <option value="mas">mas</option>
+              <option value="porque">porque</option>
+            </select>
+            <select id="a3s2">
+              <option value="">(2)...</option>
+              <option value="entao">então</option>
+              <option value="mas">mas</option>
+              <option value="porque">porque</option>
+            </select>
+            <select id="a3s3">
+              <option value="">(3)...</option>
+              <option value="entao">então</option>
+              <option value="mas">mas</option>
+              <option value="porque">porque</option>
+            </select>
+          </div>
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="speakPT(narrations.a3)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="checkA3()">✅ Conferir</button>
+            <span class="okBadge" id="a3ok">OK — completou</span>
+          </div>
+          <div class="warn" id="a3msg">Para concluir: responda os 3 itens e confira.</div>
+        </div>
+
+        <!-- A4 -->
+        <div class="card violet">
+          <h4 class="cardTitle">🟪 Atividade 4 — Escrever 3 frases com conectivos</h4>
+          <p class="hint">Escreva <b>3 frases</b>: uma com <b>porque</b>, uma com <b>mas</b> e uma com <b>então</b>.</p>
+
+          <textarea id="a4txt" placeholder="1) (porque) ... .&#10;2) (mas) ... .&#10;3) (então) ... ."></textarea>
+
+          <div class="small" style="margin-top:6px;">
+            Dica: finalize cada frase com <b>ponto final</b>.
+          </div>
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="speakPT(narrations.a4)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="checkA4()">✅ Conferir</button>
+            <span class="okBadge" id="a4ok">OK — escreveu</span>
+          </div>
+          <div class="warn" id="a4msg">Para concluir: 3 linhas e todas terminando com <b>.</b> e contendo os conectivos.</div>
+        </div>
+
+      </div>
+
+      <!-- A5 -->
+      <div class="cols" style="margin-top:10px;">
+        <div class="card red" style="grid-column:1/-1;">
+          <h4 class="cardTitle">🟥 Atividade 5 — Mini-parágrafo (premium)</h4>
+          <p class="hint">
+            Escreva um mini-parágrafo (4 a 6 linhas) sobre <b>um dia importante</b> para você.
+            Use pelo menos <b>2 conectivos</b> (porque/mas/então) e pelo menos <b>1 pergunta</b> no texto.
+          </p>
+
+          <div class="quote" style="font-weight:800;">
+            Checklist do texto:<br>
+            ✅ tem pelo menos 4 linhas<br>
+            ✅ tem <b>2 conectivos</b> (porque/mas/então)<br>
+            ✅ tem <b>1 pergunta</b> (?)<br>
+            ✅ tem sentido e termina com ponto final (nas frases)
+          </div>
+
+          <textarea id="a5txt" placeholder="Escreva aqui seu mini-parágrafo..."></textarea>
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="speakPT(narrations.a5)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="checkA5()">✅ Conferir</button>
+            <span class="okBadge" id="a5ok">OK — parágrafo pronto</span>
+          </div>
+          <div class="warn" id="a5msg">Para concluir: 4 linhas, 2 conectivos e 1 pergunta (?).</div>
+        </div>
+      </div>
+
+      
+      <!-- A6 -->
+      <div class="cols" style="margin-top:10px;">
+        <div class="card blue" style="grid-column:1/-1;">
+          <h4 class="cardTitle">🔎 Atividade 6 — Sopa de Letras do Conteúdo</h4>
+          <p class="hint">
+            Encontre as palavras escondidas na sopa. Cada palavra encontrada
+            <b>preenche automaticamente</b> uma lacuna do resumo da aula.
+          </p>
+
+          <div class="small" style="margin-bottom:6px;"><b>Resumo para completar:</b></div>
+
+          <div id="soupTextBox" style="border:2px solid rgba(0,0,0,.12); border-radius:14px; padding:10px; background:#fff;">
+            <p class="small" style="font-size:10pt; line-height:1.55; margin:0;">
+              Na redação, a frase
+              <span class="soupBlank" id="sw_b1">__________</span>
+              apresenta uma informação. A frase
+              <span class="soupBlank" id="sw_b2">__________</span>
+              mostra negação.
+            </p>
+
+            <p class="small" style="font-size:10pt; line-height:1.55; margin:10px 0 0 0;">
+              A frase
+              <span class="soupBlank" id="sw_b3">__________</span>
+              faz uma pergunta. Para ligar ideias, podemos usar
+              <span class="soupBlank" id="sw_b4">__________</span>
+              para explicar o motivo.
+            </p>
+
+            <p class="small" style="font-size:10pt; line-height:1.55; margin:10px 0 0 0;">
+              Também usamos
+              <span class="soupBlank" id="sw_b5">__________</span>
+              para contraste e
+              <span class="soupBlank" id="sw_b6">__________</span>
+              para conclusão.
+            </p>
+          </div>
+
+          <div class="small" style="margin-top:10px;"><b>Palavras escondidas:</b></div>
+          <div id="soupWordList" class="soupWordList"></div>
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="speakPT(narrations.a6)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="openSoupModal()">🧩 Abrir sopa</button>
+            <button class="ctrlBtn" onclick="checkA6()">✅ Conferir atividade</button>
+            <span class="okBadge" id="a6ok">OK — sopa concluída</span>
+          </div>
+          <div class="warn" id="a6msg">Para concluir: encontre todas as palavras da sopa e complete o resumo.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== PÁGINA 3 ===================== -->
+  <section class="page" aria-label="Página 3">
+    <div class="content">
+
+      <div class="header">
+        <div></div>
+        <div class="centerTitle">PROJETO INTEGRADO (EJA) • REDAÇÃO FUNCIONAL • AULA 5 • PÁGINA 3</div>
+        <div class="bncc">BNCC: CG1, CG8</div>
+      </div>
+      <div class="bars"><div class="bar"></div><div></div><div class="bar alt"></div></div>
+
+      <div class="banner" style="background: linear-gradient(90deg, rgba(58,160,230,.10), rgba(46,204,113,.10));">
+        <h3 class="bannerTitle">🏅 Fechamento Premium</h3>
+        <p class="bannerSub">
+          Depois de concluir as atividades e a sopa de letras, seu certificado será liberado.
+          Revise o conteúdo: tipos de frase e conectivos ajudam a dar clareza ao texto.
+        </p>
+        <div class="badgeRow">
+          <span class="badge">✅ Afirmativa</span>
+          <span class="badge">✅ Negativa</span>
+          <span class="badge">✅ Interrogativa</span>
+          <span class="badge">✅ Conectivos</span>
+        </div>
+      </div>
+
+      <div class="cols" style="margin-top:10px;">
+        <div class="card blue" style="grid-column:1/-1;">
+          <h4 class="cardTitle">🏅 Certificado Premium</h4>
+          <p class="hint">Libera apenas quando A1–A6 estiverem concluídas.</p>
+          <div class="warn" id="certHint" style="display:block;">🔒 Ainda bloqueado: conclua todas as atividades.</div>
+
+          <div class="controls" style="margin-top:10px;">
+            <button class="ctrlBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️ Voltar ao início</button>
+            <button class="ctrlBtn" id="btnCert2" onclick="openCert()" disabled>🏅 Abrir certificado</button>
+            <button class="ctrlBtn" onclick="speakPT('Parabéns! Você concluiu a aula de redação funcional sobre tipos de frase e conectivos.')">🔊 Mensagem</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+<!-- =========================================================
+     [FIM] B) WRAP
+========================================================= -->
+
+
+
+<!-- =========================================================
+     [INÍCIO] C) SOPA DE LETRAS
+========================================================= -->
+<div class="overlay" id="soupOverlay">
+  <div id="soupModalCard">
+    <div id="soupModalInner">
+      <div class="soupModalHead">
+        <div>
+          <div class="cardTitle" style="margin:0; text-align:left;">🧩 Sopa de Letras — Tipos de Frase e Conectivos</div>
+          <div class="small" style="margin-top:4px;">
+            Selecione letras em linha reta. Depois clique em <b>VALIDAR PALAVRA</b>.
+            Letras verdes também podem ser usadas em outra palavra.
+          </div>
+        </div>
+        <button class="ctrlBtn" onclick="closeSoupModal()">✖ Fechar</button>
+      </div>
+
+      <div class="small" style="margin:8px 0 6px 0;"><b>Palavras para encontrar:</b></div>
+      <div id="soupWordListModal" class="soupWordList"></div>
+
+      <div id="soupWrapModal">
+        <div id="soupGrid" class="soupGrid"></div>
+      </div>
+
+      <div class="controls" style="margin-top:12px;">
+        <button class="ctrlBtn" onclick="validateSoupSelection()">✅ Validar palavra</button>
+        <button class="ctrlBtn" onclick="resetSoupSelection()">🧹 Limpar seleção</button>
+        <button class="ctrlBtn" onclick="closeSoupModal()">↩ Voltar ao texto</button>
+      </div>
+
+      <div class="warn" id="soupModalMsg" style="display:block; margin-top:10px;">
+        Encontre as palavras e volte ao resumo quando quiser.
+      </div>
+    </div>
+  </div>
+</div>
+<!-- =========================================================
+     [FIM] C) SOPA DE LETRAS
+========================================================= -->
+
+<!-- =========================================================
+     [INÍCIO] C) CERTIFICADO
+========================================================= -->
+<div class="overlay" id="certOverlay">
+  <div id="certCard">
+    <div id="certInner">
+      <div id="certTitle">🏅 Certificado de Conclusão</div>
+      <div id="certSub">Projeto Integrado (EJA) — Redação Funcional • Aula 5: Tipos de Frase + Conectivos</div>
+
+      <div id="certName">Aluno(a): <span id="certStudent">—</span></div>
+
+      <div id="certMeta">
+        Turma: <b><span id="certClass">—</span></b> &nbsp;•&nbsp;
+        Escola: <b><span id="certSchool">—</span></b><br>
+        Concluiu todas as atividades interativas da Aula 5 (EJA).<br>
+        Data: <b><span id="certDate">—</span></b>
+      </div>
+
+      <div id="certStamp">
+        <div class="sig">Professor(a) / Responsável</div>
+        <div class="sig">Coordenação</div>
+      </div>
+
+      <div id="certBtns">
+        <button class="certBtn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+        <button class="certBtn" onclick="closeCert()">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- =========================================================
+     [FIM] C) CERTIFICADO
+========================================================= -->
+
+<script>
+/* =========================================================
+   [INÍCIO] 11) ESTADO
+========================================================= */
+const state = {
+  student:{ name:"", turma:"", escola:"" },
+  done:{ a1:false, a2:false, a3:false, a4:false, a5:false, a6:false }
+};
+/* =========================================================
+   [FIM] 11) ESTADO
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 12) NARRAÇÕES
+========================================================= */
+const narrations = {
+  global: "Olá! Esta é a aula 5. Você vai treinar frases afirmativas, negativas e interrogativas. Depois vai usar conectivos: porque, mas e então. No final, vai escrever um mini-parágrafo premium e resolver uma sopa de letras do conteúdo.",
+  a1: "Atividade 1. Leia as frases e escolha se cada uma é afirmativa, negativa ou interrogativa.",
+  a2: "Atividade 2. Transforme a frase base em negativa, usando não, e em pergunta, usando ponto de interrogação.",
+  a3: "Atividade 3. Complete as frases escolhendo o conectivo correto: porque, mas ou então.",
+  a4: "Atividade 4. Escreva três frases: uma com porque, uma com mas e uma com então. Termine com ponto final.",
+  a5: "Atividade 5. Escreva um mini-parágrafo de quatro a seis linhas. Use dois conectivos e inclua uma pergunta.",
+  a6: "Atividade 6. Encontre na sopa de letras as palavras do conteúdo: afirmativa, negativa, interrogativa, porque, mas e então. Cada palavra certa completa uma lacuna do resumo."
+};
+/* =========================================================
+   [FIM] 12) NARRAÇÕES
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 13) ENTRADA
+========================================================= */
+const inName   = document.getElementById("inName");
+const inClass  = document.getElementById("inClass");
+const inSchool = document.getElementById("inSchool");
+const btnEnter = document.getElementById("btnEnter");
+
+[inName,inClass,inSchool].forEach(el=>{
+  el.addEventListener("input", ()=>{
+    btnEnter.disabled = !(inName.value.trim() && inClass.value.trim() && inSchool.value.trim());
+  });
+});
+
+function demoFill(){
+  inName.value = "Aluno(a) Exemplo";
+  inClass.value = "EJA 4ª Etapa";
+  inSchool.value = "Escola Estadual Exemplo";
+  btnEnter.disabled = false;
+}
+
+function enterLesson(){
+  state.student.name   = inName.value.trim();
+  state.student.turma  = inClass.value.trim();
+  state.student.escola = inSchool.value.trim();
+
+  document.getElementById("uiName").textContent = state.student.name;
+  document.getElementById("uiClass").textContent = state.student.turma;
+  document.getElementById("uiSchool").textContent = state.student.escola;
+
+  document.getElementById("startOverlay").style.display = "none";
+  document.getElementById("wrap").style.display = "flex";
+  speakPT(narrations.global);
+}
+/* =========================================================
+   [FIM] 13) ENTRADA
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 14) NARRADOR (pt-BR)
+========================================================= */
+function speakPT(text){
+  try{
+    if(!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "pt-BR";
+    u.rate = 0.95;
+    u.pitch = 1.0;
+    window.speechSynthesis.speak(u);
+  }catch(e){ console.log(e); }
+}
+/* =========================================================
+   [FIM] 14) NARRADOR
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 15) BAIXA VISÃO
+========================================================= */
+function toggleLowVision(){
+  document.body.classList.toggle("lowVision");
+  speakPT(document.body.classList.contains("lowVision") ? "Modo baixa visão ativado." : "Modo baixa visão desativado.");
+}
+/* =========================================================
+   [FIM] 15) BAIXA VISÃO
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 16) PROGRESSO + CERTIFICADO
+========================================================= */
+function setOk(key, ok){
+  document.getElementById(key+"ok").style.display  = ok ? "inline-block" : "none";
+  document.getElementById(key+"msg").style.display = ok ? "none" : "block";
+  state.done[key] = ok;
+  refreshProgress();
+}
+
+function refreshProgress(){
+  const total = Object.keys(state.done).length;
+  const done  = Object.values(state.done).filter(Boolean).length;
+  const pct   = Math.round((done/total)*100);
+
+  document.getElementById("uiProg").textContent = pct + "%";
+  document.getElementById("progFill").style.width = pct + "%";
+
+  const unlocked = (done === total);
+  document.getElementById("btnCert").disabled  = !unlocked;
+  document.getElementById("btnCert2").disabled = !unlocked;
+
+  const hint = document.getElementById("certHint");
+  if(unlocked){
+    hint.innerHTML = "✅ Liberado! Clique em <b>🏅 Abrir certificado</b>.";
+    speakPT("Parabéns! Você concluiu a aula 5. O certificado está liberado.");
+  }else{
+    hint.innerHTML = "🔒 Ainda bloqueado: conclua todas as atividades.";
+  }
+}
+/* =========================================================
+   [FIM] 16) PROGRESSO
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 17) CONFERIR (A1–A5)
+========================================================= */
+function checkA1(){
+  const s1 = document.getElementById("a1s1").value;
+  const s2 = document.getElementById("a1s2").value;
+  const s3 = document.getElementById("a1s3").value;
+  const ok = (s1==="N" && s2==="I" && s3==="A");
+  setOk("a1", ok);
+}
+
+function checkA2(){
+  const neg = document.getElementById("a2neg").value.trim();
+  const itg = document.getElementById("a2int").value.trim();
+  const negLower = neg.toLowerCase();
+  const itgLower = itg.toLowerCase();
+
+  const okNeg = negLower.includes("não") && neg.endsWith(".") && (negLower.includes("trabalho") || negLower.includes("trabalha"));
+  const okItg = itg.endsWith("?") && (itgLower.includes("trabalh") );
+
+  setOk("a2", okNeg && okItg);
+}
+
+function checkA3(){
+  const s1 = document.getElementById("a3s1").value;
+  const s2 = document.getElementById("a3s2").value;
+  const s3 = document.getElementById("a3s3").value;
+  const ok = (s1==="entao" && s2==="mas" && s3==="porque");
+  setOk("a3", ok);
+}
+
+function checkA4(){
+  const t = document.getElementById("a4txt").value.trim();
+  const lines = t.split("\n").map(s=>s.trim()).filter(Boolean);
+  const first3 = lines.slice(0,3);
+
+  const hasPorque = first3[0] ? first3[0].toLowerCase().includes("porque") : false;
+  const hasMas    = first3[1] ? first3[1].toLowerCase().includes("mas") : false;
+  const hasEntao  = first3[2] ? first3[2].toLowerCase().includes("então") || first3[2].toLowerCase().includes("entao") : false;
+
+  const endsDot = first3.length===3 && first3.every(s=>s.endsWith("."));
+  const ok = (first3.length===3) && hasPorque && hasMas && hasEntao && endsDot;
+  setOk("a4", ok);
+}
+
+function checkA5(){
+  const t = document.getElementById("a5txt").value.trim();
+  const lines = t.split("\n").map(s=>s.trim()).filter(Boolean);
+  const low = t.toLowerCase();
+
+  const hasQ = t.includes("?");
+  const countConn =
+    (low.includes("porque") ? 1 : 0) +
+    (low.includes(" mas ") || low.startsWith("mas ") || low.includes("\nmas ") ? 1 : 0) +
+    ((low.includes("então") || low.includes("entao")) ? 1 : 0);
+
+  const okLines = lines.length >= 4;
+  const ok = okLines && (countConn >= 2) && hasQ;
+  setOk("a5", ok);
+}
+/* =========================================================
+   [FIM] 17) CONFERIR
+========================================================= */
+
+
+/* =========================================================
+   [INÍCIO] 17.1) SOPA DE LETRAS
+========================================================= */
+function normWord(s){
+  return (s || "")
+    .toString()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^A-Za-z]/g, "")
+    .toUpperCase();
+}
+
+const SOUP_WORDS = [
+  { key:"AFIRMATIVA",    label:"AFIRMATIVA",    fill:"AFIRMATIVA",    blankId:"sw_b1" },
+  { key:"NEGATIVA",      label:"NEGATIVA",      fill:"NEGATIVA",      blankId:"sw_b2" },
+  { key:"INTERROGATIVA", label:"INTERROGATIVA", fill:"INTERROGATIVA", blankId:"sw_b3" },
+  { key:"PORQUE",        label:"PORQUE",        fill:"PORQUE",        blankId:"sw_b4" },
+  { key:"MAS",           label:"MAS",           fill:"MAS",           blankId:"sw_b5" },
+  { key:"ENTAO",         label:"ENTÃO",         fill:"ENTÃO",         blankId:"sw_b6" }
+];
+
+const SOUP_LAYOUT = [
+  { key:"AFIRMATIVA",    row:1,  col:1,  dRow:0,  dCol:1  },
+  { key:"NEGATIVA",      row:3,  col:14, dRow:1,  dCol:0  },
+  { key:"INTERROGATIVA", row:17, col:2,  dRow:0,  dCol:1  },
+  { key:"PORQUE",        row:10, col:4,  dRow:1,  dCol:1  },
+  { key:"MAS",           row:7,  col:10, dRow:1,  dCol:1  },
+  { key:"ENTAO",         row:15, col:17, dRow:-1, dCol:0  }
+];
+
+const SOUP_SIZE = 18;
+const SOUP_FILLERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+const soupState = {
+  selected: [],
+  found: new Set(),
+  matrix: [],
+  placedMap: new Map()
+};
+
+function makeEmptyMatrix(size){
+  return Array.from({ length:size }, () => Array(size).fill(""));
+}
+
+function fillRandomLetters(matrix){
+  for(let r=0; r<matrix.length; r++){
+    for(let c=0; c<matrix[r].length; c++){
+      if(!matrix[r][c]){
+        matrix[r][c] = SOUP_FILLERS[Math.floor(Math.random() * SOUP_FILLERS.length)];
+      }
+    }
+  }
+}
+
+function buildPlacedMatrix(){
+  const matrix = makeEmptyMatrix(SOUP_SIZE);
+  const placedMap = new Map();
+
+  for(const layout of SOUP_LAYOUT){
+    const chars = layout.key.split("");
+    const coords = [];
+
+    for(let i=0; i<chars.length; i++){
+      const r = layout.row + (layout.dRow * i);
+      const c = layout.col + (layout.dCol * i);
+
+      if(r < 0 || r >= SOUP_SIZE || c < 0 || c >= SOUP_SIZE){
+        throw new Error("Palavra fora da grade: " + layout.key);
+      }
+
+      const existing = matrix[r][c];
+      if(existing && existing !== chars[i]){
+        throw new Error("Conflito na grade da sopa em " + layout.key + " (" + r + "," + c + ")");
+      }
+
+      matrix[r][c] = chars[i];
+      coords.push({ r, c });
+    }
+
+    placedMap.set(layout.key, coords);
+  }
+
+  fillRandomLetters(matrix);
+  soupState.matrix = matrix;
+  soupState.placedMap = placedMap;
+}
+
+function openSoupModal(){
+  document.getElementById("soupOverlay").style.display = "flex";
+}
+
+function closeSoupModal(){
+  document.getElementById("soupOverlay").style.display = "none";
+}
+
+function buildSoupGrid(){
+  buildPlacedMatrix();
+
+  const grid = document.getElementById("soupGrid");
+  const listMain = document.getElementById("soupWordList");
+  const listModal = document.getElementById("soupWordListModal");
+
+  grid.innerHTML = "";
+  listMain.innerHTML = "";
+  listModal.innerHTML = "";
+
+  soupState.selected = [];
+  soupState.found = new Set();
+
+  soupState.matrix.forEach((row, r) => {
+    row.forEach((letter, c) => {
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "soupCell";
+      cell.textContent = letter;
+      cell.dataset.r = String(r);
+      cell.dataset.c = String(c);
+      cell.onclick = () => toggleSoupCell(cell);
+      grid.appendChild(cell);
+    });
+  });
+
+  SOUP_WORDS.forEach(w => {
+    const chipMain = document.createElement("div");
+    chipMain.className = "soupChip";
+    chipMain.id = "chip_main_" + w.key;
+    chipMain.textContent = w.label;
+    listMain.appendChild(chipMain);
+
+    const chipModal = document.createElement("div");
+    chipModal.className = "soupChip";
+    chipModal.id = "chip_modal_" + w.key;
+    chipModal.textContent = w.label;
+    listModal.appendChild(chipModal);
+
+    const blank = document.getElementById(w.blankId);
+    if(blank){
+      blank.textContent = "__________";
+      blank.classList.remove("done");
+    }
+  });
+}
+
+function toggleSoupCell(cell){
+  const r = Number(cell.dataset.r);
+  const c = Number(cell.dataset.c);
+  const idx = soupState.selected.findIndex(x => x.r === r && x.c === c);
+
+  if(idx >= 0){
+    soupState.selected.splice(idx, 1);
+    cell.classList.remove("selected");
+    return;
+  }
+
+  soupState.selected.push({ r, c, cell, letter: cell.textContent });
+  cell.classList.add("selected");
+}
+
+function resetSoupSelection(){
+  soupState.selected.forEach(x => x.cell.classList.remove("selected"));
+  soupState.selected = [];
+}
+
+function sameCoords(a, b){
+  return a.r === b.r && a.c === b.c;
+}
+
+function getDirection(a, b){
+  const dr = b.r - a.r;
+  const dc = b.c - a.c;
+  return {
+    dr: dr === 0 ? 0 : dr / Math.abs(dr),
+    dc: dc === 0 ? 0 : dc / Math.abs(dc)
+  };
+}
+
+function orderPoints(points, dir){
+  const arr = [...points];
+
+  if(dir.dr === 0 && dir.dc === 1) return arr.sort((a,b) => a.c - b.c);
+  if(dir.dr === 0 && dir.dc === -1) return arr.sort((a,b) => b.c - a.c);
+  if(dir.dr === 1 && dir.dc === 0) return arr.sort((a,b) => a.r - b.r);
+  if(dir.dr === -1 && dir.dc === 0) return arr.sort((a,b) => b.r - a.r);
+
+  if(dir.dr === 1 && dir.dc === 1) return arr.sort((a,b) => a.r - b.r || a.c - b.c);
+  if(dir.dr === -1 && dir.dc === -1) return arr.sort((a,b) => b.r - a.r || b.c - a.c);
+  if(dir.dr === 1 && dir.dc === -1) return arr.sort((a,b) => a.r - b.r || b.c - a.c);
+  if(dir.dr === -1 && dir.dc === 1) return arr.sort((a,b) => b.r - a.r || a.c - b.c);
+
+  return arr;
+}
+
+function isStraightLine(points){
+  if(points.length < 2) return false;
+
+  const unique = [];
+  for(const p of points){
+    if(!unique.some(u => sameCoords(u, p))) unique.push(p);
+  }
+  if(unique.length < 2) return false;
+
+  const p0 = unique[0];
+  let p1 = null;
+
+  for(let i=1; i<unique.length; i++){
+    if(!sameCoords(unique[i], p0)){
+      p1 = unique[i];
+      break;
+    }
+  }
+  if(!p1) return false;
+
+  const dir = getDirection(p0, p1);
+  if(dir.dr === 0 && dir.dc === 0) return false;
+
+  const ordered = orderPoints(unique, dir);
+
+  for(let i=1; i<ordered.length; i++){
+    const rr = ordered[i].r - ordered[i-1].r;
+    const cc = ordered[i].c - ordered[i-1].c;
+    if(rr !== dir.dr || cc !== dir.dc) return false;
+  }
+
+  return true;
+}
+
+function getOrderedSelection(points){
+  if(points.length < 2) return [...points];
+
+  const unique = [];
+  for(const p of points){
+    if(!unique.some(u => sameCoords(u, p))) unique.push(p);
+  }
+
+  if(unique.length < 2) return [...unique];
+
+  const p0 = unique[0];
+  let p1 = null;
+
+  for(let i=1; i<unique.length; i++){
+    if(!sameCoords(unique[i], p0)){
+      p1 = unique[i];
+      break;
+    }
+  }
+  if(!p1) return [...unique];
+
+  const dir = getDirection(p0, p1);
+  const ordered = orderPoints(unique, dir);
+
+  const forward = normWord(ordered.map(x => x.letter).join(""));
+  const reverse = normWord([...ordered].reverse().map(x => x.letter).join(""));
+
+  if(SOUP_WORDS.some(w => w.key === forward)) return ordered;
+  if(SOUP_WORDS.some(w => w.key === reverse)) return [...ordered].reverse();
+
+  return ordered;
+}
+
+function selectionMatchesWord(wordKey, ordered){
+  const coords = soupState.placedMap.get(wordKey);
+  if(!coords || coords.length !== ordered.length) return false;
+
+  for(let i=0; i<coords.length; i++){
+    if(!sameCoords(coords[i], ordered[i])) return false;
+  }
+  return true;
+}
+
+function markSoupWord(match, ordered){
+  soupState.found.add(match.key);
+
+  ordered.forEach(x => {
+    x.cell.classList.remove("selected");
+    x.cell.classList.add("locked");
+  });
+
+  const blank = document.getElementById(match.blankId);
+  if(blank){
+    blank.textContent = match.fill;
+    blank.classList.add("done");
+  }
+
+  const chipMain = document.getElementById("chip_main_" + match.key);
+  const chipModal = document.getElementById("chip_modal_" + match.key);
+
+  if(chipMain) chipMain.classList.add("done");
+  if(chipModal) chipModal.classList.add("done");
+
+  soupState.selected = [];
+}
+
+function validateSoupSelection(){
+  const msgMain = document.getElementById("a6msg");
+  const msgModal = document.getElementById("soupModalMsg");
+
+  if(soupState.selected.length < 2){
+    msgMain.textContent = "Selecione as letras de uma palavra antes de validar.";
+    msgMain.style.display = "block";
+    msgModal.textContent = "Selecione as letras de uma palavra antes de validar.";
+    return;
+  }
+
+  if(!isStraightLine(soupState.selected)){
+    msgMain.textContent = "A seleção precisa estar em linha reta e com letras vizinhas.";
+    msgMain.style.display = "block";
+    msgModal.textContent = "A seleção precisa estar em linha reta e com letras vizinhas.";
+    resetSoupSelection();
+    return;
+  }
+
+  const ordered = getOrderedSelection(soupState.selected);
+  const picked = normWord(ordered.map(x => x.letter).join(""));
+  const match = SOUP_WORDS.find(w => w.key === picked && selectionMatchesWord(w.key, ordered));
+
+  if(!match){
+    msgMain.textContent = "Essa sequência não corresponde a uma palavra válida da sopa.";
+    msgMain.style.display = "block";
+    msgModal.textContent = "Essa sequência não corresponde a uma palavra válida da sopa.";
+    resetSoupSelection();
+    return;
+  }
+
+  if(soupState.found.has(match.key)){
+    msgMain.textContent = "Essa palavra já foi encontrada.";
+    msgMain.style.display = "block";
+    msgModal.textContent = "Essa palavra já foi encontrada.";
+    resetSoupSelection();
+    return;
+  }
+
+  markSoupWord(match, ordered);
+
+  msgMain.textContent = "✅ Palavra encontrada: " + match.label;
+  msgMain.style.display = "block";
+  msgModal.textContent = "✅ Palavra encontrada: " + match.label;
+
+  if(soupState.found.size === SOUP_WORDS.length){
+    msgMain.textContent = "✅ Excelente! Você encontrou todas as palavras e completou o resumo.";
+    msgModal.textContent = "✅ Excelente! Você encontrou todas as palavras. Agora volte ao resumo.";
+    setOk("a6", true);
+  }
+}
+
+function checkA6(){
+  setOk("a6", soupState.found.size === SOUP_WORDS.length);
+}
+
+function initSoup(){
+  try{
+    buildSoupGrid();
+  }catch(err){
+    console.error("Erro ao montar a sopa:", err);
+    const a6msg = document.getElementById("a6msg");
+    const soupModalMsg = document.getElementById("soupModalMsg");
+    if(a6msg){
+      a6msg.style.display = "block";
+      a6msg.textContent = "Erro ao montar a sopa de letras. Revise o layout da grade.";
+    }
+    if(soupModalMsg){
+      soupModalMsg.textContent = "Erro ao montar a sopa de letras.";
+    }
+  }
+}
+/* =========================================================
+   [FIM] 17.1) SOPA DE LETRAS
+========================================================= */
+
+
+/* =========================================================
+   [INÍCIO] 18) CERTIFICADO
+========================================================= */
+function openCert(){
+  document.getElementById("certStudent").textContent = state.student.name || "—";
+  document.getElementById("certClass").textContent   = state.student.turma || "—";
+  document.getElementById("certSchool").textContent  = state.student.escola || "—";
+
+  const d = new Date();
+  const dd = String(d.getDate()).padStart(2,"0");
+  const mm = String(d.getMonth()+1).padStart(2,"0");
+  const yyyy = d.getFullYear();
+  document.getElementById("certDate").textContent = `${dd}/${mm}/${yyyy}`;
+
+  document.getElementById("certOverlay").style.display = "flex";
+}
+function closeCert(){ document.getElementById("certOverlay").style.display = "none"; }
+/* =========================================================
+   [FIM] 18) CERTIFICADO
+========================================================= */
+
+initSoup();
+refreshProgress();
+</script>
+
+</body>
+</html>
